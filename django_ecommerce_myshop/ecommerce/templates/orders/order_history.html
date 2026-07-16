@@ -1,0 +1,201 @@
+{% extends "base.html" %}
+
+{% block title %}My Orders | MyShop{% endblock %}
+
+{% block content %}
+
+<section class="py-80">
+
+    <div class="section-heading">
+
+        <div>
+
+            <span class="eyebrow">
+
+                Purchase History
+
+            </span>
+
+            <h2>
+
+                My Orders
+
+            </h2>
+
+            <p class="text-muted">
+
+                Track every order you've placed with MyShop.
+
+            </p>
+
+        </div>
+
+    </div>
+
+    {% if orders %}
+
+    <div class="glass p-4">
+
+        <div class="table-responsive">
+
+            <table class="table table-dark align-middle mb-0 order-table">
+
+                <thead>
+
+                    <tr>
+
+                        <th>Order</th>
+
+                        <th>Date</th>
+
+                        <th>Items</th>
+
+                        <th>Total</th>
+
+                        <th>Status</th>
+
+                        <th></th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                    {% for order in orders %}
+
+                    <tr>
+
+                        <td>
+
+                            <strong>
+
+                                #{{ order.id }}
+
+                            </strong>
+
+                        </td>
+
+                        <td>
+
+                            {{ order.created_at|date:"F d, Y" }}
+
+                        </td>
+
+                        <td>
+
+                            {{ order.get_total_items }}
+
+                        </td>
+
+                        <td>
+
+                            <span class="text-gold fw-bold">
+
+                                ${{ order.get_total_cost }}
+
+                            </span>
+
+                        </td>
+
+                        <td>
+
+                            {% if order.status == "pending" %}
+
+                            <span class="order-status status-pending">
+
+                                Pending
+
+                            </span>
+
+                            {% elif order.status == "processing" %}
+
+                            <span class="order-status status-processing">
+
+                                Processing
+
+                            </span>
+
+                            {% elif order.status == "completed" or order.status == "delivered" %}
+
+                            <span class="order-status status-completed">
+
+                                {{ order.get_status_display }}
+
+                            </span>
+
+                            {% elif order.status == "cancelled" %}
+
+                            <span class="order-status status-cancelled">
+
+                                Cancelled
+
+                            </span>
+
+                            {% else %}
+
+                            <span class="order-status">
+
+                                {{ order.get_status_display }}
+
+                            </span>
+
+                            {% endif %}
+
+                        </td>
+
+                        <td>
+
+                            <a href="{% url 'orders:order_detail' order.id %}" class="btn btn-gold btn-sm">
+
+                                View Details
+
+                            </a>
+
+                        </td>
+
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+    {% else %}
+
+    <div class="glass text-center py-5">
+
+        <i class="bi bi-bag-x display-1 text-secondary"></i>
+
+        <h3 class="mt-4">
+
+            No Orders Yet
+
+        </h3>
+
+        <p class="text-muted">
+
+            You haven't placed any orders yet.
+
+        </p>
+
+        <a href="{% url 'store:product_list' %}" class="btn btn-gold mt-3">
+
+            <i class="bi bi-bag me-2"></i>
+
+            Start Shopping
+
+        </a>
+
+    </div>
+
+    {% endif %}
+
+</section>
+
+{% endblock %}

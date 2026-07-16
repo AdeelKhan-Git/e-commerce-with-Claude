@@ -1,0 +1,304 @@
+{% extends "base.html" %}
+
+{% block title %}{{ product.name }} | MyShop{% endblock %}
+
+{% block content %}
+
+<nav class="breadcrumb mb-5">
+    <a class="breadcrumb-item" href="{% url 'store:home' %}">
+        Home
+    </a>
+
+    <a class="breadcrumb-item" href="{{ product.category.get_absolute_url }}">
+        {{ product.category.name }}
+    </a>
+
+    <span class="breadcrumb-item active">
+        {{ product.name }}
+    </span>
+</nav>
+
+
+<div class="row g-5">
+
+    <!-- Gallery -->
+
+    <div class="col-lg-6">
+
+        <div class="product-gallery">
+
+            <div class="product-main-image">
+
+                {% if product.image %}
+
+                <img id="mainProductImage" src="{{ product.image.url }}" alt="{{ product.name }}">
+
+                {% endif %}
+
+            </div>
+
+
+            {% if product.extra_images.all %}
+
+            <div class="thumbnail-list">
+
+                {% if product.image %}
+
+                <div class="thumbnail">
+
+                    <img src="{{ product.image.url }}" onclick="setMainImage(this)" class="gallery-thumb thumb-active">
+
+                </div>
+
+                {% endif %}
+
+
+                {% for img in product.extra_images.all %}
+
+                <div class="thumbnail">
+
+                    <img src="{{ img.image.url }}" onclick="setMainImage(this)" class="gallery-thumb">
+
+                </div>
+
+                {% endfor %}
+
+            </div>
+
+            {% endif %}
+
+        </div>
+
+    </div>
+
+
+
+    <!-- Details -->
+
+    <div class="col-lg-6">
+
+        <span class="eyebrow">
+
+            {{ product.category.name }}
+
+        </span>
+
+        <h1 class="product-title">
+
+            {{ product.name }}
+
+        </h1>
+
+
+        <div class="rating mb-3">
+
+            <i class="bi bi-star-fill"></i>
+            <i class="bi bi-star-fill"></i>
+            <i class="bi bi-star-fill"></i>
+            <i class="bi bi-star-fill"></i>
+            <i class="bi bi-star-half"></i>
+
+            <span class="ms-2 text-muted">
+
+                Premium Rated
+
+            </span>
+
+        </div>
+
+
+        {% if product.is_on_sale %}
+
+        <div class="mb-4">
+
+            <span class="product-price">
+
+                ${{ product.discount_price }}
+
+            </span>
+
+            <span class="text-decoration-line-through text-muted ms-3 fs-4">
+
+                ${{ product.price }}
+
+            </span>
+
+        </div>
+
+        {% else %}
+
+        <div class="product-price">
+
+            ${{ product.price }}
+
+        </div>
+
+        {% endif %}
+
+
+        <div class="product-meta">
+
+            {% if product.in_stock %}
+
+            <div class="meta-item">
+
+                <i class="bi bi-check-circle-fill text-success"></i>
+
+                {{ product.stock }} Available
+
+            </div>
+
+            {% else %}
+
+            <div class="meta-item text-danger">
+
+                Out of Stock
+
+            </div>
+
+            {% endif %}
+
+            <div class="meta-item">
+
+                Secure Checkout
+
+            </div>
+
+            <div class="meta-item">
+
+                Free Shipping
+
+            </div>
+
+        </div>
+
+
+        <div class="product-description">
+
+            {{ product.description|linebreaks }}
+
+        </div>
+
+        {% if user.is_authenticated %}
+        {% if product.in_stock %}
+
+        <form method="post" action="{% url 'cart:cart_add' product.id %}">
+
+            {% csrf_token %}
+
+            <input type="hidden" name="next" value="{{ request.path }}">
+
+            <input type="hidden" name="override" value="False">
+
+
+           <div class="quantity-box mt-4">
+
+                <label class="mb-2">Quantity</label>
+
+                <div style="width:90px;">
+
+                    <input
+                        type="number"
+                        name="quantity"
+                        value="1"
+                        min="1"
+                        max="{{ product.stock }}"
+                        class="form-control quantity-input">
+
+                </div>
+
+            </div>
+
+
+            <div class="d-grid gap-3">
+
+                <button class="btn btn-gold btn-lg">
+
+                    <i class="bi bi-cart-plus me-2"></i>
+
+                    Add To Cart
+
+                </button>
+
+                <button type="button" class="btn btn-outline-light btn-lg">
+
+                    <i class="bi bi-heart me-2"></i>
+
+                    Save for Later
+
+                </button>
+
+            </div>
+
+        </form>
+
+        {% endif %}
+        {% else %}
+        <a href="{% url 'accounts:login' %}?next={{ request.path }}" class="btn btn-outline-light w-100">
+            <i class="bi bi-lock me-1"></i> Please login to add to cart
+        </a>
+    {% endif %}
+
+    </div>
+
+</div>
+
+
+{% if related_products %}
+
+<section class="related-products">
+
+    <div class="section-heading">
+
+        <div>
+
+            <span class="eyebrow">
+
+                Recommended
+
+            </span>
+
+            <h2>
+
+                You May Also Like
+
+            </h2>
+
+        </div>
+
+    </div>
+
+    <div class="row g-4">
+
+        {% for product in related_products %}
+
+        {% include "store/product_card.html" %}
+
+        {% endfor %}
+
+    </div>
+
+</section>
+
+{% endif %}
+
+
+<script>
+
+    function setMainImage(img) {
+
+        document.getElementById("mainProductImage").src = img.src;
+
+        document.querySelectorAll(".gallery-thumb").forEach(function (el) {
+
+            el.classList.remove("thumb-active");
+
+        });
+
+        img.classList.add("thumb-active");
+
+    }
+
+</script>
+
+{% endblock %}

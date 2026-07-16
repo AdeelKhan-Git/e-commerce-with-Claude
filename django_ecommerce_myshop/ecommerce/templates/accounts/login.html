@@ -1,0 +1,125 @@
+{% extends "base.html" %}
+
+{% block title %}Login | MyShop{% endblock %}
+
+{% block content %}
+
+<section class="py-5">
+
+    <div class="row justify-content-center align-items-center" style="min-height: calc(100vh - 260px);">
+
+        <div class="col-lg-5 col-md-8">
+
+            <div class="glass p-5 animate-up">
+
+                <div class="text-center mb-5">
+
+                    <span class="eyebrow">
+
+                        Welcome Back
+
+                    </span>
+
+                    <h2>
+
+                        Sign In
+
+                    </h2>
+
+                    <p class="text-muted">
+
+                        Access your account to continue shopping.
+
+                    </p>
+
+                </div>
+
+                <form method="post">
+
+                    {% csrf_token %}
+
+                    {% if form.non_field_errors %}
+
+                    <div class="alert alert-danger">
+
+                        {{ form.non_field_errors }}
+
+                    </div>
+
+                    {% endif %}
+
+                    {% for field in form %}
+
+                    <div class="mb-4">
+
+                        <label class="form-label fw-semibold">
+
+                            {{ field.label }}
+
+                        </label>
+
+                        {{ field }}
+
+                        {% if field.help_text %}
+
+                        <div class="form-text">
+
+                            {{ field.help_text }}
+
+                        </div>
+
+                        {% endif %}
+
+                        {% if field.errors %}
+
+                        <div class="text-danger small mt-2">
+
+                            {{ field.errors }}
+
+                        </div>
+
+                        {% endif %}
+
+                    </div>
+
+                    {% endfor %}
+
+                    <div class="d-grid mt-4">
+
+                        <button type="submit" class="btn btn-gold btn-lg">
+
+                            <i class="bi bi-box-arrow-in-right me-2"></i>
+
+                            Login
+
+                        </button>
+
+                    </div>
+
+                </form>
+
+                <div class="text-center mt-4">
+
+                    <p class="text-muted mb-2">
+
+                        Don't have an account?
+
+                    </p>
+
+                    <a href="{% url 'accounts:register' %}" class="btn btn-outline-light">
+
+                        Create Account
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}

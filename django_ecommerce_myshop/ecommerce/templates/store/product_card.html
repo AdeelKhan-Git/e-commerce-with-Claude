@@ -1,0 +1,154 @@
+{% load static %}
+
+<div class="col-sm-6 col-lg-4 col-xl-3 mb-4">
+
+    <div class="product-card hover-lift">
+
+        <a href="{{ product.get_absolute_url }}" class="text-decoration-none">
+
+            <div class="product-card-image">
+
+                {% if product.is_on_sale %}
+                <span class="product-badge">
+                    SALE
+                </span>
+                {% endif %}
+
+                <div class="product-favorite">
+                    <i class="bi bi-heart"></i>
+                </div>
+
+                {% if product.image %}
+
+                <img src="{{ product.image.url }}" alt="{{ product.name }}">
+
+                {% else %}
+
+                <div class="d-flex align-items-center justify-content-center h-100">
+
+                    <i class="bi bi-image display-1 text-secondary"></i>
+
+                </div>
+
+                {% endif %}
+
+            </div>
+
+        </a>
+
+        <div class="card-body">
+
+            <small class="text-gold text-uppercase fw-semibold">
+
+                {{ product.category.name }}
+
+            </small>
+
+            <h5 class="mt-2">
+
+                <a href="{{ product.get_absolute_url }}" class="text-white text-decoration-none">
+
+                    {{ product.name }}
+
+                </a>
+
+            </h5>
+
+            <div class="rating">
+
+                <i class="bi bi-star-fill"></i>
+                <i class="bi bi-star-fill"></i>
+                <i class="bi bi-star-fill"></i>
+                <i class="bi bi-star-fill"></i>
+                <i class="bi bi-star-half"></i>
+
+                <small class="ms-2 text-muted">
+
+                    (124)
+
+                </small>
+
+            </div>
+
+            {% if product.is_on_sale %}
+
+            <div class="mb-3">
+
+                <span class="product-price">
+
+                    ${{ product.discount_price }}
+
+                </span>
+
+                <span class="text-decoration-line-through text-muted ms-2">
+
+                    ${{ product.price }}
+
+                </span>
+
+            </div>
+
+            {% else %}
+
+            <div class="mb-3">
+
+                <span class="product-price">
+
+                    ${{ product.price }}
+
+                </span>
+
+            </div>
+
+            {% endif %}
+        {% if user.is_authenticated %}
+                {% if product.in_stock %}
+
+                <form method="post" action="{% url 'cart:cart_add' product.id %}">
+
+                    {% csrf_token %}
+
+                    <input type="hidden" name="quantity" value="1">
+
+                    <input type="hidden" name="override" value="False">
+
+                    <div class="d-grid gap-2">
+
+                        <button class="btn btn-gold">
+
+                            <i class="bi bi-bag-plus me-2"></i>
+
+                            Add to Cart
+
+                        </button>
+
+                        <a href="{{ product.get_absolute_url }}" class="btn btn-outline-light">
+
+                            View Details
+
+                        </a>
+
+                    </div>
+
+                </form>
+
+                {% else %}
+
+                <button class="btn btn-secondary w-100" disabled>
+
+                    Out of Stock
+
+                </button>
+
+                {% endif %}
+            {% else %}
+            <a href="{% url 'accounts:login' %}?next={{ request.path }}" class="btn btn-outline-light w-100">
+                <i class="bi bi-lock me-1"></i> Please login to add to cart
+            </a>
+        {% endif %}
+
+        </div>
+
+    </div>
+
+</div>

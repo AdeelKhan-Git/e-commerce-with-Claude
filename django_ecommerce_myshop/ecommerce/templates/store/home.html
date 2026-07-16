@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+{% block title %}MyShop - Shop the Best Deals Online{% endblock %}
+
+{% block content %}
+<section class="hero-photo mb-5">
+    <div class="hero-photo-overlay"></div>
+    <div class="hero-photo-content">
+        <span class="eyebrow">New season, considered picks</span>
+        <h1>Everything you need,<br><span class="gold-gradient">all in one place.</span></h1>
+        <p class="lead mb-4">Premium products, fair prices, and a shopping experience made for you.</p>
+        <div class="hero-photo-buttons">
+            <a href="{% url 'store:product_list' %}" class="btn btn-gold btn-lg">
+                Shop Now <i class="bi bi-arrow-right ms-2"></i>
+            </a>
+            <a href="{% url 'store:product_list' %}" class="btn btn-outline-light btn-lg">
+                Explore More
+            </a>
+        </div>
+    </div>
+</section>
+
+{% if categories %}
+<div class="mb-5">
+    <div class="section-heading">
+        <div>
+            <span class="eyebrow">Browse</span>
+            <h4>Shop by Category</h4>
+        </div>
+    </div>
+    <div class="d-flex flex-wrap gap-2">
+        {% for cat in categories %}
+            <a href="{{ cat.get_absolute_url }}" class="btn category-pill">{{ cat.name }}</a>
+        {% endfor %}
+    </div>
+</div>
+{% endif %}
+
+{% if featured_products %}
+<div class="mb-5">
+    <div class="section-heading">
+        <div>
+            <span class="eyebrow">Handpicked</span>
+            <h4>Featured Products</h4>
+        </div>
+    </div>
+    <div class="row">
+        {% for product in featured_products %}
+            {% include "store/product_card.html" %}
+        {% endfor %}
+    </div>
+</div>
+{% endif %}
+
+<div class="mb-5">
+    <div class="section-heading">
+        <div>
+            <span class="eyebrow">Just in</span>
+            <h4>Latest Arrivals</h4>
+        </div>
+        <a href="{% url 'store:product_list' %}" class="small text-uppercase" style="letter-spacing:0.05em;">View all &rarr;</a>
+    </div>
+    <div class="row">
+        {% for product in latest_products %}
+            {% include "store/product_card.html" %}
+        {% empty %}
+            <p class="text-muted">No products available yet. Check back soon!</p>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

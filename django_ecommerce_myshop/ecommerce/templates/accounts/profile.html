@@ -1,0 +1,145 @@
+{% extends "base.html" %}
+
+{% block title %}My Profile | MyShop{% endblock %}
+
+{% block content %}
+
+<section class="py-80">
+
+    <div class="row justify-content-center">
+
+        <div class="col-lg-8">
+
+            <div class="profile-card glass">
+
+                <div class="profile-avatar">
+
+                    {{ user.username|first|upper }}
+
+                </div>
+
+                <h2 class="mb-2">
+
+                    {{ user.get_full_name|default:user.username }}
+
+                </h2>
+
+                <p class="text-muted mb-4">
+
+                    Premium Member
+
+                </p>
+
+                <div class="row g-4 mt-3">
+
+                    <div class="col-md-6">
+
+                        <div class="glass p-4 h-100">
+
+                            <h6 class="text-uppercase text-gold mb-3">
+
+                                Username
+
+                            </h6>
+
+                            <p class="mb-0">
+
+                                {{ user.username }}
+
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                    <div class="col-md-6">
+
+                        <div class="glass p-4 h-100">
+
+                            <h6 class="text-uppercase text-gold mb-3">
+
+                                Email Address
+
+                            </h6>
+
+                            <p class="mb-0">
+
+                                {{ user.email|default:"Not Provided" }}
+
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                    <div class="col-md-6">
+
+                        <div class="glass p-4 h-100">
+
+                            <h6 class="text-uppercase text-gold mb-3">
+
+                                Full Name
+
+                            </h6>
+
+                            <p class="mb-0">
+
+                                {{ user.get_full_name|default:"Not Set" }}
+
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                    <div class="col-md-6">
+
+                        <div class="glass p-4 h-100">
+
+                            <h6 class="text-uppercase text-gold mb-3">
+
+                                Member Since
+
+                            </h6>
+
+                            <p class="mb-0">
+
+                                {{ user.date_joined|date:"F d, Y" }}
+
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <div class="d-flex flex-wrap justify-content-center gap-3 mt-5">
+
+                    <a href="{% url 'orders:order_history' %}" class="btn btn-gold btn-lg">
+
+                        <i class="bi bi-box-seam me-2"></i>
+
+                        My Orders
+
+                    </a>
+
+                    <a href="{% url 'store:product_list' %}" class="btn btn-outline-light btn-lg">
+
+                        <i class="bi bi-bag me-2"></i>
+
+                        Continue Shopping
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}

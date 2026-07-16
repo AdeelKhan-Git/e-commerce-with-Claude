@@ -1,0 +1,197 @@
+{% extends "base.html" %}
+
+{% block title %}Checkout | MyShop{% endblock %}
+
+{% block content %}
+
+<section class="py-80">
+
+    <div class="section-heading">
+
+        <div>
+
+            <span class="eyebrow">
+
+                Secure Checkout
+
+            </span>
+
+            <h2>
+
+                Complete Your Order
+
+            </h2>
+
+            <p class="text-muted">
+
+                Review your order and enter your shipping details.
+
+            </p>
+
+        </div>
+
+    </div>
+
+    <div class="row g-5">
+
+        <!-- Checkout Form -->
+
+        <div class="col-lg-7">
+
+            <div class="checkout-card">
+
+                <h4 class="checkout-title">
+
+                    Shipping Information
+
+                </h4>
+
+                <form method="post" novalidate>
+
+                    {% csrf_token %}
+
+                    {% if form.non_field_errors %}
+
+                    <div class="alert alert-danger">
+
+                        {{ form.non_field_errors }}
+
+                    </div>
+
+                    {% endif %}
+
+                    {% for field in form %}
+
+                    <div class="mb-4">
+
+                        <label class="form-label fw-semibold">
+
+                            {{ field.label }}
+
+                        </label>
+
+                        {{ field }}
+
+                        {% if field.errors %}
+
+                        <div class="text-danger small mt-2">
+
+                            {{ field.errors }}
+
+                        </div>
+
+                        {% endif %}
+
+                    </div>
+
+                    {% endfor %}
+
+                    <div class="d-grid mt-4">
+
+                        <button type="submit" class="btn btn-gold btn-lg">
+
+                            <i class="bi bi-lock-fill me-2"></i>
+
+                            Place Order
+
+                        </button>
+
+                    </div>
+
+                </form>
+
+            </div>
+
+        </div>
+
+        <!-- Order Summary -->
+
+        <div class="col-lg-5">
+
+            <div class="order-summary">
+
+                <h4 class="mb-4">
+
+                    Order Summary
+
+                </h4>
+
+                {% for item in cart %}
+
+                <div class="summary-row">
+
+                    <div>
+
+                        <strong>
+
+                            {{ item.product.name }}
+
+                        </strong>
+
+                        <br>
+
+                        <small class="text-muted">
+
+                            Qty: {{ item.quantity }}
+
+                        </small>
+
+                    </div>
+
+                    <div>
+
+                        ${{ item.total_price }}
+
+                    </div>
+
+                </div>
+
+                {% endfor %}
+
+                <hr>
+
+                <div class="summary-total">
+
+                    <span>
+
+                        Total
+
+                    </span>
+
+                    <span class="text-gold">
+
+                        ${{ cart.get_total_price }}
+
+                    </span>
+
+                </div>
+
+                <div class="mt-4">
+
+                    <div class="glass p-3 mb-3">
+
+                        <i class="bi bi-shield-check text-success me-2"></i>
+
+                        Secure SSL Protected Checkout
+
+                    </div>
+
+                    <div class="glass p-3">
+
+                        <i class="bi bi-truck text-gold me-2"></i>
+
+                        Free Shipping Available
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}

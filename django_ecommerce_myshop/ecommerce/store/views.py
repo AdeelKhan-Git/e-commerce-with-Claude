@@ -27,6 +27,19 @@ def product_list(request, category_slug=None):
     query = request.GET.get('q')
     if query:
         products = products.filter(Q(name__icontains=query) | Q(description__icontains=query))
+        
+    min_price = request.GET.get('min_price')
+    max_price = request.GET.get('max_price')
+    if min_price:
+        try:
+            products = products.filter(price__gte=float(min_price))
+        except ValueError:
+            min_price = None
+    if max_price:
+        try:
+            products = products.filter(price__lte=float(max_price))
+        except ValueError:
+            max_price = None
 
     sort = request.GET.get('sort')
     if sort == 'price_asc':
@@ -47,6 +60,8 @@ def product_list(request, category_slug=None):
         'products': page_obj.object_list,
         'query': query or '',
         'sort': sort or '',
+        'min_price': min_price or '',
+        'max_price': max_price or '',
     })
 
 

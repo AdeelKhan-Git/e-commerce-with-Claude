@@ -7,5 +7,7 @@ urlpatterns = [
     path('checkout/', views.checkout, name='checkout'),
     path('success/<int:order_id>/', views.order_success, name='order_success'),
     path('history/', views.order_history, name='order_history'),
+    path('track/', views.track_order, name='track_order'),
+    path('track/<uuid:tracking_number>/', views.track_order_by_token, name='track_by_token'),
     path('<int:order_id>/', views.order_detail, name='order_detail'),
 ]

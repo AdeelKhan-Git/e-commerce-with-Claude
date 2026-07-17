@@ -1,6 +1,6 @@
 {% extends "base.html" %}
 
-{% block title %}Order Confirmed | MyShop{% endblock %}
+{% block title %}Order Confirmed | AURELLE{% endblock %}
 
 {% block content %}
 
@@ -80,9 +80,11 @@
 
                             </h6>
 
-                            <span class="order-status status-processing">
+                            <span class="order-status status-{{ order.status }}">
 
-                                Processing
+                                <i class="bi {{ order.get_status_icon }} me-1"></i>
+
+                                {{ order.get_status_display }}
 
                             </span>
 
@@ -151,6 +153,14 @@
                         <i class="bi bi-bag me-2"></i>
 
                         Continue Shopping
+
+                    </a>
+
+                    <a href="{{ order.get_tracking_url }}" class="btn btn-gold btn-lg">
+
+                        <i class="bi bi-truck me-2"></i>
+
+                        Track My Order
 
                     </a>
 

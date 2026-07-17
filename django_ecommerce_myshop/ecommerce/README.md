@@ -1,4 +1,4 @@
-# MyShop — Django E-Commerce Website
+# AURELLE — Django E-Commerce Website
 
 A full-featured e-commerce site built with Django using the MVT (Model-View-Template) pattern.
 
@@ -104,3 +104,26 @@ Before deploying, make sure to:
 - Serve static/media files via a proper storage backend (e.g. WhiteNoise or S3)
 - Add a payment gateway (Stripe/PayPal) integration in the checkout flow — the current checkout is "order on delivery / manual payment" style and doesn't process live payments
 - Use a production web server (gunicorn/uWSGI + nginx) instead of `runserver`
+
+## What's New
+
+### Order Tracking
+- Every order now has a unique `tracking_number` and a public tracking page at `/orders/track/<tracking_number>/` — no login required. The link is included in every order email.
+- Customers without the direct link can look their order up at **Track Order** (navbar, visible to everyone) by entering their order number + checkout email (`/orders/track/`).
+- A visual progress timeline shows Pending → Processing → Shipped → Out for Delivery → Delivered, plus a full status-change history log (new `OrderStatusHistory` model).
+- Logged-in customers still see tracking info on their existing `Order Detail` / `Order History` pages.
+
+### Email Notifications
+- Configured via standard Django email settings in `settings.py` (`EMAIL_BACKEND`, `EMAIL_HOST`, etc.), all overridable with environment variables. Defaults to the console backend so it works out of the box in development — set `EMAIL_BACKEND=django.core.mail.backends.smtp.EmailBackend` plus SMTP credentials to send real email.
+- **Order confirmation email** is sent automatically right after checkout, with the order summary and a "Track My Order" button/link.
+- **Order status update email** is sent automatically any time an order's status changes — including from the Django admin (single edit or the inline `list_editable` status column) — via a `post_save` signal in `orders/signals.py`, so it fires no matter where the status is updated.
+- Both emails are sent as HTML with a plain-text fallback (`templates/emails/`).
+
+### Authentication UI
+- Login and Sign Up are now a single, tab-based page (`templates/accounts/auth.html`) with a premium two-column layout: a branded visual panel on the left, and the tabs/forms on the right. Fully responsive — the visual panel collapses on tablet/mobile.
+- URLs are unchanged (`/accounts/login/`, `/accounts/register/`), so existing links still work; each tab simply posts to its own view, and validation errors redisplay the correct tab.
+
+### Cart UI
+- Replaced the old delete icon with a realistic trash-bin icon in a circular button with hover/press animations.
+- The quantity field and "Update" button were combined into a single pill-shaped, icon-driven control that matches the app's premium visual language.
+

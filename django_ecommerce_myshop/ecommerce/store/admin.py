@@ -74,6 +74,6 @@ class ReviewAdmin(admin.ModelAdmin):
     search_fields = ('product__name', 'user__username')
 
 
-admin.site.site_header = "MyShop Administration"
-admin.site.site_title = "MyShop Admin"
+admin.site.site_header = "AURELLE Administration"
+admin.site.site_title = "AURELLE Admin"
 admin.site.index_title = "Store Management Dashboard"

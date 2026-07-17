@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+
+{% block title %}Track Order #{{ order.id }} | AURELLE{% endblock %}
+
+{% block content %}
+
+<section class="py-80">
+
+    <div class="section-heading">
+        <div>
+            <span class="eyebrow">Order Tracking</span>
+            <h2>Order #{{ order.id }}</h2>
+            <p class="text-muted">Placed on {{ order.created_at|date:"F d, Y" }} by {{ order.full_name }}</p>
+        </div>
+    </div>
+
+    <div class="row g-5">
+        <div class="col-lg-8">
+            <div class="tracking-card">
+                <div class="tracking-header">
+                    <div class="tracking-id">
+                        <span class="eyebrow">Current Status</span>
+                        <h3 class="mb-0">{{ order.get_status_display }}</h3>
+                    </div>
+                    <span class="order-status status-{{ order.status }}">
+                        <i class="bi {{ order.get_status_icon }} me-1"></i>
+                        {{ order.get_status_display }}
+                    </span>
+                </div>
+
+                {% include "orders/_tracking_timeline.html" %}
+            </div>
+        </div>
+
+        <div class="col-lg-4">
+            <div class="cart-summary">
+                <h4 class="mb-4">Order Summary</h4>
+                {% for item in order.items.all %}
+                <div class="summary-row">
+                    <div>
+                        <strong>{{ item.product_name }}</strong>
+                        <br>
+                        <small class="text-muted">Quantity : {{ item.quantity }}</small>
+                    </div>
+                    <div class="text-end">
+                        <strong>${{ item.get_cost }}</strong>
+                    </div>
+                </div>
+                {% endfor %}
+                <hr>
+                <div class="summary-total">
+                    <span>Total</span>
+                    <span class="text-gold">${{ order.get_total_cost }}</span>
+                </div>
+
+                <div class="glass p-3 mt-4">
+                    <h6 class="text-gold mb-2">Shipping To</h6>
+                    <p class="mb-1">{{ order.address }}</p>
+                    <p class="mb-1">{{ order.city }}, {{ order.postal_code }}</p>
+                    <p class="mb-0">{{ order.country }}</p>
+                </div>
+
+                <div class="d-grid mt-4">
+                    <a href="{% url 'store:product_list' %}" class="btn btn-outline-light">
+                        Continue Shopping
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</section>
+
+{% endblock %}

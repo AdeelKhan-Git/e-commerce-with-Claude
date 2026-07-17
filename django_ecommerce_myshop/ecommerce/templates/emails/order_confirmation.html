@@ -1,0 +1,82 @@
+{% extends "emails/base_email.html" %}
+
+{% block email_title %}Order Confirmed - #{{ order.id }}{% endblock %}
+
+{% block email_body %}
+
+<p style="margin:0 0 4px; color:#D4AF37; font-size:12px; letter-spacing:1.5px; text-transform:uppercase; font-weight:700;">
+    Order Confirmed
+</p>
+<h1 style="margin:0 0 16px; color:#F7F8FA; font-size:24px; font-family:Georgia, 'Times New Roman', serif;">
+    Thank you, {{ order.full_name }}!
+</h1>
+<p style="margin:0 0 28px; color:#9DA5B4; font-size:14px; line-height:1.7;">
+    We've received your order and it's now being prepared. You'll receive another
+    email as soon as its status changes. You can also check the latest status
+    at any time using the button below.
+</p>
+
+<!-- CTA -->
+<table role="presentation" cellpadding="0" cellspacing="0" style="margin:0 0 32px;">
+<tr>
+<td style="border-radius:50px; background:linear-gradient(135deg,#D4AF37,#FFD95A);">
+    <a href="{{ tracking_url }}" style="display:inline-block; padding:14px 32px; color:#0E1117; font-weight:700; font-size:14px; text-decoration:none; border-radius:50px;">
+        Track My Order
+    </a>
+</td>
+</tr>
+</table>
+
+<!-- Order meta -->
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#212734; border-radius:14px; margin-bottom:24px;">
+<tr>
+<td style="padding:20px 24px;">
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0">
+    <tr>
+        <td style="color:#9DA5B4; font-size:12px; padding-bottom:4px;">ORDER NUMBER</td>
+        <td style="color:#9DA5B4; font-size:12px; padding-bottom:4px; text-align:right;">DATE</td>
+    </tr>
+    <tr>
+        <td style="color:#F7F8FA; font-size:16px; font-weight:700;">#{{ order.id }}</td>
+        <td style="color:#F7F8FA; font-size:14px; text-align:right;">{{ order.created_at|date:"F d, Y" }}</td>
+    </tr>
+    </table>
+</td>
+</tr>
+</table>
+
+<!-- Items -->
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin-bottom:8px;">
+{% for item in items %}
+<tr>
+    <td style="padding:12px 0; border-bottom:1px solid rgba(255,255,255,.08); color:#F7F8FA; font-size:14px;">
+        {{ item.product_name }}
+        <div style="color:#9DA5B4; font-size:12px; margin-top:2px;">Qty: {{ item.quantity }}</div>
+    </td>
+    <td style="padding:12px 0; border-bottom:1px solid rgba(255,255,255,.08); color:#D4AF37; font-size:14px; text-align:right; font-weight:600;">
+        ${{ item.get_cost }}
+    </td>
+</tr>
+{% endfor %}
+<tr>
+    <td style="padding:16px 0 0; color:#F7F8FA; font-size:16px; font-weight:700;">Total</td>
+    <td style="padding:16px 0 0; color:#D4AF37; font-size:18px; font-weight:700; text-align:right;">${{ order.get_total_cost }}</td>
+</tr>
+</table>
+
+<!-- Shipping -->
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#212734; border-radius:14px; margin-top:24px;">
+<tr>
+<td style="padding:20px 24px;">
+    <p style="margin:0 0 6px; color:#D4AF37; font-size:12px; letter-spacing:1px; text-transform:uppercase; font-weight:700;">Shipping To</p>
+    <p style="margin:0; color:#F7F8FA; font-size:14px; line-height:1.6;">
+        {{ order.full_name }}<br>
+        {{ order.address }}<br>
+        {{ order.city }}, {{ order.postal_code }}<br>
+        {{ order.country }}
+    </p>
+</td>
+</tr>
+</table>
+
+{% endblock %}

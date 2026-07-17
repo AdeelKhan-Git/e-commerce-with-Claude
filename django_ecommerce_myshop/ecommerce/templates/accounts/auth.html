@@ -1,0 +1,156 @@
+{% extends "base.html" %}
+
+{% block title %}{% if active_tab == "register" %}Create Account{% else %}Sign In{% endif %} | AURELLE{% endblock %}
+
+{% block navbar %}{% endblock %}
+
+{% block content %}
+
+<div class="auth-shell">
+
+    <!-- Left: brand / value proposition panel (hidden on mobile) -->
+    <div class="auth-visual">
+        <a href="{% url 'store:home' %}" class="auth-brand">
+            <i class="bi bi-gem"></i> AURELLE
+        </a>
+
+        <h1>Luxury, delivered with care.</h1>
+        <p>Sign in or create an account to track your orders, save your details for faster checkout, and enjoy a personalized shopping experience.</p>
+
+        <ul class="auth-perks">
+            <li>
+                <span class="perk-icon"><i class="bi bi-truck"></i></span>
+                <span>Real-time order tracking on every purchase</span>
+            </li>
+            <li>
+                <span class="perk-icon"><i class="bi bi-envelope-check"></i></span>
+                <span>Instant email updates as your order ships</span>
+            </li>
+            <li>
+                <span class="perk-icon"><i class="bi bi-shield-check"></i></span>
+                <span>Secure checkout, every single time</span>
+            </li>
+        </ul>
+    </div>
+
+    <!-- Right: tabbed auth panel -->
+    <div class="auth-panel-wrap">
+        <div class="auth-panel">
+
+            <a href="{% url 'store:home' %}" class="mobile-brand">
+                <i class="bi bi-gem"></i> AURELLE
+            </a>
+
+            <div class="auth-tabs" role="tablist">
+                <div class="auth-tab-indicator {% if active_tab == 'register' %}tab-register{% endif %}" id="authTabIndicator"></div>
+                <button type="button" class="auth-tab {% if active_tab == 'login' %}active{% endif %}" id="tabBtnLogin" onclick="setAuthTab('login')">
+                    Login
+                </button>
+                <button type="button" class="auth-tab {% if active_tab == 'register' %}active{% endif %}" id="tabBtnRegister" onclick="setAuthTab('register')">
+                    Sign Up
+                </button>
+            </div>
+
+            <!-- Login panel -->
+            <div class="auth-form-panel {% if active_tab == 'login' %}active{% endif %}" id="panelLogin">
+                <h2>Welcome Back</h2>
+                <p class="auth-subtitle">Access your account to continue shopping.</p>
+
+                <form method="post" action="{% url 'accounts:login' %}">
+                    {% csrf_token %}
+                    <input type="hidden" name="next" value="{{ request.GET.next }}">
+
+                    {% if login_form.non_field_errors %}
+                    <div class="alert alert-danger">{{ login_form.non_field_errors }}</div>
+                    {% endif %}
+
+                    {% for field in login_form %}
+                    <div class="mb-4">
+                        <label class="form-label fw-semibold">{{ field.label }}</label>
+                        {{ field }}
+                        {% if field.errors %}
+                        <div class="text-danger small mt-2">{{ field.errors }}</div>
+                        {% endif %}
+                    </div>
+                    {% endfor %}
+
+                    <div class="d-grid mt-4">
+                        <button type="submit" class="btn btn-gold btn-lg">
+                            <i class="bi bi-box-arrow-in-right me-2"></i>
+                            Login
+                        </button>
+                    </div>
+                </form>
+
+                <p class="auth-switch-line">
+                    Don't have an account?
+                    <button type="button" onclick="setAuthTab('register')">Create one</button>
+                </p>
+            </div>
+
+            <!-- Register panel -->
+            <div class="auth-form-panel {% if active_tab == 'register' %}active{% endif %}" id="panelRegister">
+                <h2>Create Your Account</h2>
+                <p class="auth-subtitle">Become a member and enjoy a premium shopping experience.</p>
+
+                <form method="post" action="{% url 'accounts:register' %}">
+                    {% csrf_token %}
+
+                    {% if register_form.non_field_errors %}
+                    <div class="alert alert-danger">{{ register_form.non_field_errors }}</div>
+                    {% endif %}
+
+                    {% for field in register_form %}
+                    <div class="mb-4">
+                        <label class="form-label fw-semibold">{{ field.label }}</label>
+                        {{ field }}
+                        {% if field.errors %}
+                        <div class="text-danger small mt-2">{{ field.errors }}</div>
+                        {% endif %}
+                    </div>
+                    {% endfor %}
+
+                    <div class="d-grid mt-4">
+                        <button type="submit" class="btn btn-gold btn-lg">
+                            <i class="bi bi-person-plus-fill me-2"></i>
+                            Create Account
+                        </button>
+                    </div>
+                </form>
+
+                <p class="auth-switch-line">
+                    Already have an account?
+                    <button type="button" onclick="setAuthTab('login')">Sign in</button>
+                </p>
+            </div>
+
+        </div>
+    </div>
+
+</div>
+
+<script>
+    function setAuthTab(tab) {
+        var indicator = document.getElementById('authTabIndicator');
+        var loginBtn = document.getElementById('tabBtnLogin');
+        var registerBtn = document.getElementById('tabBtnRegister');
+        var loginPanel = document.getElementById('panelLogin');
+        var registerPanel = document.getElementById('panelRegister');
+
+        if (tab === 'register') {
+            indicator.classList.add('tab-register');
+            loginBtn.classList.remove('active');
+            registerBtn.classList.add('active');
+            loginPanel.classList.remove('active');
+            registerPanel.classList.add('active');
+        } else {
+            indicator.classList.remove('tab-register');
+            registerBtn.classList.remove('active');
+            loginBtn.classList.add('active');
+            registerPanel.classList.remove('active');
+            loginPanel.classList.add('active');
+        }
+    }
+</script>
+
+{% endblock %}

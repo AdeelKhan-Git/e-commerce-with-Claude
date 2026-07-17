@@ -1,0 +1,27 @@
+{{ site_name }} — Order Confirmed
+================================
+
+Thank you, {{ order.full_name }}!
+
+We've received your order #{{ order.id }} placed on {{ order.created_at|date:"F d, Y" }}
+and it's now being prepared.
+
+Track your order any time here:
+{{ tracking_url }}
+
+ORDER SUMMARY
+-------------
+{% for item in items %}{{ item.product_name }} (x{{ item.quantity }}) - ${{ item.get_cost }}
+{% endfor %}
+Total: ${{ order.get_total_cost }}
+
+SHIPPING TO
+-----------
+{{ order.full_name }}
+{{ order.address }}
+{{ order.city }}, {{ order.postal_code }}
+{{ order.country }}
+
+Questions about your order? Just reply to this email.
+
+© {% now "Y" %} {{ site_name }}

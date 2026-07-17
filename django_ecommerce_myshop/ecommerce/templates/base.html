@@ -6,7 +6,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>{% block title %}MyShop{% endblock %}</title>
+    <title>{% block title %}AURELLE{% endblock %}</title>
 
     <!-- Bootstrap -->
     <link href="{% static 'vendor/bootstrap/css/bootstrap.min.css' %}" rel="stylesheet">
@@ -21,12 +21,13 @@
 
 <body>
 
+    {% block navbar %}
     <nav class="navbar navbar-expand-lg premium-navbar">
 
         <div class="container">
 
             <a class="navbar-brand logo" href="{% url 'store:home' %}">
-                <i class="bi bi-gem"></i> MyShop
+                <i class="bi bi-gem"></i> AURELLE
             </a>
 
             <button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#navbarContent">
@@ -43,7 +44,7 @@
 
                         <span class="input-group-text bg-transparent border-0">
 
-                            <i class="bi bi-search"></i>
+                            <i class="bi bi-search" style="color: #fff;"></i>
 
                         </span>
 
@@ -70,6 +71,16 @@
 
                     <li class="nav-item">
 
+                        <a class="nav-link" href="{% url 'orders:track_order' %}">
+
+                            Track Order
+
+                        </a>
+
+                    </li>
+
+                    <li class="nav-item">
+
                         <a class="nav-link" href="{% url 'orders:order_history' %}">
 
                             Orders
@@ -80,11 +91,11 @@
 
                     <li class="nav-item">
 
-                        <a class="nav-link" href="{% url 'accounts:profile' %}">
+                        <a class="nav-link d-inline-flex align-items-center gap-2" href="{% url 'accounts:profile' %}">
 
                             <i class="bi bi-person"></i>
 
-                            {{ user.username }}
+                            <span>{{ user.username }}</span>
 
                         </a>
 
@@ -150,6 +161,7 @@
         </div>
 
     </nav>
+    {% endblock %}
 
     <div class="toast-container position-fixed top-0 end-0 p-3" style="z-index: 1080;">
         {% if messages %}
@@ -180,7 +192,7 @@
 
     <footer class="bg-dark text-light py-4 mt-5">
         <div class="container text-center">
-            <p class="mb-0">&copy; {% now "Y" %} MyShop. All rights reserved.</p>
+            <p class="mb-0">&copy; {% now "Y" %} AURELLE. All rights reserved.</p>
         </div>
     </footer>
 
@@ -192,6 +204,34 @@
                 var toast = new bootstrap.Toast(el);
                 toast.show();
             });
+
+            // Scroll-reveal animation for cards / sections
+            var revealEls = document.querySelectorAll('.reveal');
+            if (revealEls.length) {
+                var observer = new IntersectionObserver(function (entries) {
+                    entries.forEach(function (entry) {
+                        if (entry.isIntersecting) {
+                            entry.target.classList.add('revealed');
+                            observer.unobserve(entry.target);
+                        }
+                    });
+                }, { threshold: 0.15, rootMargin: '0px 0px -40px 0px' });
+                revealEls.forEach(function (el) { observer.observe(el); });
+            }
+
+            // Navbar gains depth once the page is scrolled
+            var navbar = document.querySelector('.premium-navbar');
+            if (navbar) {
+                var onScroll = function () {
+                    if (window.scrollY > 24) {
+                        navbar.classList.add('navbar-scrolled');
+                    } else {
+                        navbar.classList.remove('navbar-scrolled');
+                    }
+                };
+                document.addEventListener('scroll', onScroll, { passive: true });
+                onScroll();
+            }
         });
     </script>
 </body>

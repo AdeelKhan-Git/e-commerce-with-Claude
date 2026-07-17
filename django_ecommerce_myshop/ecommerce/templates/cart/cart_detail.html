@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% block title %}Shopping Cart | MyShop{% endblock %}
+{% block title %}Shopping Cart | AURELLE{% endblock %}
 
 {% block content %}
 
@@ -85,16 +85,16 @@
 
                     <div class="col-md-2">
 
-                        <form method="post" action="{% url 'cart:cart_update' item.product.id %}">
+                        <form method="post" action="{% url 'cart:cart_update' item.product.id %}" class="cart-qty-form">
 
                             {% csrf_token %}
 
                             <input type="number" name="quantity" value="{{ item.quantity }}" min="1"
-                                max="{{ item.product.stock }}" class="form-control text-center">
+                                max="{{ item.product.stock }}" aria-label="Quantity">
 
-                            <button class="btn btn-outline-light btn-sm mt-2 w-100">
+                            <button type="submit" class="btn-update-qty" title="Update quantity">
 
-                                Update
+                                <i class="bi bi-arrow-repeat"></i>
 
                             </button>
 
@@ -104,23 +104,27 @@
 
                     <div class="col-md-2 text-end">
 
-                        <h5 class="text-gold">
+                        <div class="cart-item-actions">
 
-                            ${{ item.total_price }}
+                            <h5 class="text-gold mb-0">
 
-                        </h5>
+                                ${{ item.total_price }}
 
-                        <form method="post" action="{% url 'cart:cart_remove' item.product.id %}">
+                            </h5>
 
-                            {% csrf_token %}
+                            <form method="post" action="{% url 'cart:cart_remove' item.product.id %}">
 
-                            <button class="btn btn-danger btn-sm mt-2">
+                                {% csrf_token %}
 
-                                <i class="bi bi-trash"></i>
+                                <button type="submit" class="btn-remove-item" title="Remove item" aria-label="Remove item">
 
-                            </button>
+                                    <i class="bi bi-trash3"></i>
 
-                        </form>
+                                </button>
+
+                            </form>
+
+                        </div>
 
                     </div>
 

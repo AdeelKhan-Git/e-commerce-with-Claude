@@ -1,6 +1,6 @@
 {% extends "base.html" %}
 
-{% block title %}Checkout | MyShop{% endblock %}
+{% block title %}Checkout | AURELLE{% endblock %}
 
 {% block content %}
 
@@ -86,17 +86,12 @@
 
                     {% endfor %}
 
-                    <div class="d-grid mt-4">
-
-                        <button type="submit" class="btn btn-gold btn-lg">
-
-                            <i class="bi bi-lock-fill me-2"></i>
-
-                            Place Order
-
-                        </button>
-
-                    </div>
+                <div class="d-grid mt-4">
+                    <button type="submit" class="btn btn-gold btn-lg" id="placeOrderBtn">
+                        <i class="bi bi-lock-fill me-2"></i>
+                        <span id="placeOrderBtnText">Place Order</span>
+                    </button>
+                </div>
 
                 </form>
 
@@ -193,5 +188,23 @@
     </div>
 
 </section>
-
+<script>
+    document.currentScript.previousElementSibling.querySelector('form') // no-op guard
+</script>
+<script>
+    (function () {
+        var form = document.getElementById('placeOrderBtn').closest('form');
+        form.addEventListener('submit', function (e) {
+            var btn = document.getElementById('placeOrderBtn');
+            var label = document.getElementById('placeOrderBtnText');
+            if (btn.disabled) {
+                // already submitting - block a second submit (double click / Enter spam)
+                e.preventDefault();
+                return;
+            }
+            btn.disabled = true;
+            label.innerHTML = '<span class="spinner-border spinner-border-sm me-2" role="status"></span>Placing your order…';
+        });
+    })();
+</script>
 {% endblock %}

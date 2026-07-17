@@ -1,14 +1,33 @@
 {% extends "base.html" %}
-{% block title %}MyShop - Shop the Best Deals Online{% endblock %}
+{% block title %}AURELLE - Shop the Best Deals Online{% endblock %}
 
 {% block content %}
 <section class="hero-photo mb-5">
     <div class="hero-photo-overlay"></div>
+
+    <div class="gold-drips" aria-hidden="true">
+        <span class="drip"></span>
+        <span class="drip"></span>
+        <span class="drip"></span>
+        <span class="drip"></span>
+        <span class="drip"></span>
+        <span class="drip"></span>
+        <span class="drip"></span>
+        <span class="drip"></span>
+        <span class="drip"></span>
+        <span class="drip"></span>
+        <span class="drip"></span>
+        <span class="drip"></span>
+        <span class="drip drip-spark"></span>
+        <span class="drip drip-spark"></span>
+        <span class="drip drip-spark"></span>
+    </div>
+
     <div class="hero-photo-content">
-        <span class="eyebrow">New season, considered picks</span>
-        <h1>Everything you need,<br><span class="gold-gradient">all in one place.</span></h1>
-        <p class="lead mb-4">Premium products, fair prices, and a shopping experience made for you.</p>
-        <div class="hero-photo-buttons">
+        <span class="eyebrow hero-float" style="animation-delay:.05s, 1.2s;">New season, considered picks</span>
+        <h1 class="hero-float" style="animation-delay:.15s, 1.6s;">Everything you need,<br><span class="gold-gradient shimmer-text">all in one place.</span></h1>
+        <p class="lead mb-4 hero-float" style="animation-delay:.28s, 2s;">Premium products, fair prices, and a shopping experience made for you.</p>
+        <div class="hero-photo-buttons animate-up" style="animation-delay:.4s;">
             <a href="{% url 'store:product_list' %}" class="btn btn-gold btn-lg">
                 Shop Now <i class="bi bi-arrow-right ms-2"></i>
             </a>
@@ -20,7 +39,7 @@
 </section>
 
 {% if categories %}
-<div class="mb-5">
+<div class="mb-5 reveal">
     <div class="section-heading">
         <div>
             <span class="eyebrow">Browse</span>
@@ -36,14 +55,14 @@
 {% endif %}
 
 {% if featured_products %}
-<div class="mb-5">
+<div class="mb-5 reveal">
     <div class="section-heading">
         <div>
             <span class="eyebrow">Handpicked</span>
             <h4>Featured Products</h4>
         </div>
     </div>
-    <div class="row">
+    <div class="row stagger-grid">
         {% for product in featured_products %}
             {% include "store/product_card.html" %}
         {% endfor %}
@@ -51,7 +70,7 @@
 </div>
 {% endif %}
 
-<div class="mb-5">
+<div class="mb-5 reveal">
     <div class="section-heading">
         <div>
             <span class="eyebrow">Just in</span>
@@ -59,7 +78,7 @@
         </div>
         <a href="{% url 'store:product_list' %}" class="small text-uppercase" style="letter-spacing:0.05em;">View all &rarr;</a>
     </div>
-    <div class="row">
+    <div class="row stagger-grid">
         {% for product in latest_products %}
             {% include "store/product_card.html" %}
         {% empty %}

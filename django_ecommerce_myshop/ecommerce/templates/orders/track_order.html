@@ -1,0 +1,86 @@
+{% extends "base.html" %}
+
+{% block title %}Track Your Order | AURELLE{% endblock %}
+
+{% block content %}
+
+<section class="py-80">
+
+    <div class="track-hero">
+        <span class="eyebrow">Order Tracking</span>
+        <h2>Track Your Order</h2>
+        <p class="text-muted">
+            Enter your order number and the email address you used at checkout
+            to see the latest status of your delivery.
+        </p>
+    </div>
+
+    <div class="row justify-content-center">
+        <div class="col-lg-6">
+
+            <div class="glass p-5 mb-5">
+                <form method="post" novalidate>
+                    {% csrf_token %}
+                    {% if form.non_field_errors %}
+                    <div class="alert alert-danger">{{ form.non_field_errors }}</div>
+                    {% endif %}
+
+                    <div class="mb-4">
+                        <label class="form-label fw-semibold">{{ form.order_id.label }}</label>
+                        {{ form.order_id }}
+                        {% if form.order_id.errors %}
+                        <div class="text-danger small mt-2">{{ form.order_id.errors }}</div>
+                        {% endif %}
+                    </div>
+
+                    <div class="mb-4">
+                        <label class="form-label fw-semibold">{{ form.email.label }}</label>
+                        {{ form.email }}
+                        {% if form.email.errors %}
+                        <div class="text-danger small mt-2">{{ form.email.errors }}</div>
+                        {% endif %}
+                    </div>
+
+                    <div class="d-grid mt-4">
+                        <button type="submit" class="btn btn-gold btn-lg">
+                            <i class="bi bi-search me-2"></i>
+                            Track Order
+                        </button>
+                    </div>
+                </form>
+            </div>
+
+        </div>
+    </div>
+
+    {% if order %}
+    <div class="row justify-content-center">
+        <div class="col-lg-9">
+            <div class="tracking-card">
+                <div class="tracking-header">
+                    <div class="tracking-id">
+                        <span class="eyebrow">Order #{{ order.id }}</span>
+                        <h3 class="mb-0">Status: {{ order.get_status_display }}</h3>
+                    </div>
+                    <span class="order-status status-{{ order.status }}">
+                        <i class="bi {{ order.get_status_icon }} me-1"></i>
+                        {{ order.get_status_display }}
+                    </span>
+                </div>
+
+                {% include "orders/_tracking_timeline.html" %}
+
+                <div class="text-center mt-5">
+                    <a href="{{ order.get_tracking_url }}" class="btn btn-outline-light">
+                        <i class="bi bi-link-45deg me-2"></i>
+                        Get Shareable Tracking Link
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+    {% endif %}
+
+</section>
+
+{% endblock %}

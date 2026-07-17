@@ -1,14 +1,22 @@
 {% extends "base.html" %}
 
-{% block title %}Create Account | MyShop{% endblock %}
+{% block title %}Create Account | AURELLE{% endblock %}
+
+{% block navbar %}{% endblock %}
 
 {% block content %}
 
 <section class="py-5">
 
-    <div class="row justify-content-center align-items-center" style="min-height: calc(100vh - 260px);">
+    <div class="row justify-content-center align-items-center" style="min-height: calc(100vh - 180px);">
 
         <div class="col-lg-6 col-md-8">
+
+            <div class="text-center mb-4">
+                <a href="{% url 'store:home' %}" class="auth-brand">
+                    <i class="bi bi-gem"></i> AURELLE
+                </a>
+            </div>
 
             <div class="glass p-5 animate-up">
 
@@ -16,7 +24,7 @@
 
                     <span class="eyebrow">
 
-                        Join MyShop
+                        Join AURELLE
 
                     </span>
 

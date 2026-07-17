@@ -1,0 +1,42 @@
+{% comment %}
+Reusable order-tracking visual: a horizontal (vertical on mobile) progress
+stepper plus a chronological history log. Expects `order` in context.
+{% endcomment %}
+
+{% if order.status == "cancelled" %}
+<div class="tracking-cancelled-banner">
+    <i class="bi bi-x-circle-fill fs-3"></i>
+    <div>
+        <strong>This order has been cancelled.</strong>
+        <div class="text-muted small mt-1">If you believe this is a mistake, please contact our support team.</div>
+    </div>
+</div>
+{% endif %}
+
+<div class="tracking-timeline">
+    <div class="timeline-progress" style="width:{{ order.get_progress_percent }}%;"></div>
+    {% for step in order.get_tracking_progress %}
+    <div class="tracking-step {{ step.state }}">
+        <div class="step-icon">
+            <i class="bi {{ step.icon }}"></i>
+        </div>
+        <div class="step-label">{{ step.label }}</div>
+    </div>
+    {% endfor %}
+</div>
+
+<div class="tracking-history">
+    <h6 class="text-gold mb-3">Status History</h6>
+    {% for entry in order.status_history.all %}
+    <div class="tracking-history-item">
+        <span class="dot"></span>
+        <div>
+            <strong>{{ entry.get_status_display }}</strong>
+            <div class="text-muted small">{{ entry.created_at|date:"F d, Y — g:i A" }}</div>
+            {% if entry.note %}<div class="small mt-1">{{ entry.note }}</div>{% endif %}
+        </div>
+    </div>
+    {% empty %}
+    <p class="text-muted mb-0">No status history yet.</p>
+    {% endfor %}
+</div>

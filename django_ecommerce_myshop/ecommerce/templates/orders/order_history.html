@@ -1,6 +1,6 @@
 {% extends "base.html" %}
 
-{% block title %}My Orders | MyShop{% endblock %}
+{% block title %}My Orders | AURELLE{% endblock %}
 
 {% block content %}
 
@@ -24,7 +24,7 @@
 
             <p class="text-muted">
 
-                Track every order you've placed with MyShop.
+                Track every order you've placed with AURELLE.
 
             </p>
 
@@ -100,47 +100,13 @@
 
                         <td>
 
-                            {% if order.status == "pending" %}
+                            <span class="order-status status-{{ order.status }}">
 
-                            <span class="order-status status-pending">
-
-                                Pending
-
-                            </span>
-
-                            {% elif order.status == "processing" %}
-
-                            <span class="order-status status-processing">
-
-                                Processing
-
-                            </span>
-
-                            {% elif order.status == "completed" or order.status == "delivered" %}
-
-                            <span class="order-status status-completed">
+                                <i class="bi {{ order.get_status_icon }} me-1"></i>
 
                                 {{ order.get_status_display }}
 
                             </span>
-
-                            {% elif order.status == "cancelled" %}
-
-                            <span class="order-status status-cancelled">
-
-                                Cancelled
-
-                            </span>
-
-                            {% else %}
-
-                            <span class="order-status">
-
-                                {{ order.get_status_display }}
-
-                            </span>
-
-                            {% endif %}
 
                         </td>
 

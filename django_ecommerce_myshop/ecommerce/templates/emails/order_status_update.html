@@ -1,0 +1,69 @@
+{% extends "emails/base_email.html" %}
+
+{% block email_title %}Order #{{ order.id }} - {{ order.get_status_display }}{% endblock %}
+
+{% block email_body %}
+
+<p style="margin:0 0 4px; color:#D4AF37; font-size:12px; letter-spacing:1.5px; text-transform:uppercase; font-weight:700;">
+    Order Update
+</p>
+<h1 style="margin:0 0 16px; color:#F7F8FA; font-size:24px; font-family:Georgia, 'Times New Roman', serif;">
+    Hi {{ order.full_name }}, your order status has changed
+</h1>
+
+<!-- Status pill -->
+<table role="presentation" cellpadding="0" cellspacing="0" style="margin:0 0 24px;">
+<tr>
+<td style="border-radius:50px; background:rgba(212,175,55,.12); border:1px solid rgba(212,175,55,.35); padding:10px 22px;">
+    <span style="color:#FFD95A; font-weight:700; font-size:14px; letter-spacing:.5px;">
+        {{ order.get_status_display }}
+    </span>
+</td>
+</tr>
+</table>
+
+<p style="margin:0 0 28px; color:#9DA5B4; font-size:14px; line-height:1.7;">
+    {% if order.status == "processing" %}
+    Good news - we're now preparing your order for shipment.
+    {% elif order.status == "shipped" %}
+    Your order is on its way! It has been handed off to our shipping carrier.
+    {% elif order.status == "out_for_delivery" %}
+    Almost there - your order is out for delivery and should arrive very soon.
+    {% elif order.status == "delivered" %}
+    Your order has been delivered. We hope you love it!
+    {% elif order.status == "cancelled" %}
+    Your order has been cancelled. If you have any questions, just reply to this email.
+    {% else %}
+    Order #{{ order.id }} is now marked as "{{ order.get_status_display }}".
+    {% endif %}
+</p>
+
+<!-- CTA -->
+<table role="presentation" cellpadding="0" cellspacing="0" style="margin:0 0 32px;">
+<tr>
+<td style="border-radius:50px; background:linear-gradient(135deg,#D4AF37,#FFD95A);">
+    <a href="{{ tracking_url }}" style="display:inline-block; padding:14px 32px; color:#0E1117; font-weight:700; font-size:14px; text-decoration:none; border-radius:50px;">
+        View Order Tracking
+    </a>
+</td>
+</tr>
+</table>
+
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#212734; border-radius:14px;">
+<tr>
+<td style="padding:20px 24px;">
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0">
+    <tr>
+        <td style="color:#9DA5B4; font-size:12px; padding-bottom:4px;">ORDER NUMBER</td>
+        <td style="color:#9DA5B4; font-size:12px; padding-bottom:4px; text-align:right;">TOTAL</td>
+    </tr>
+    <tr>
+        <td style="color:#F7F8FA; font-size:16px; font-weight:700;">#{{ order.id }}</td>
+        <td style="color:#D4AF37; font-size:16px; font-weight:700; text-align:right;">${{ order.get_total_cost }}</td>
+    </tr>
+    </table>
+</td>
+</tr>
+</table>
+
+{% endblock %}
